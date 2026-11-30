@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade Curricular — Mangue Baja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark">MB</div>
+        <span class="brand-title">Mangue Baja · Eletrônica Embarcada</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a class="nav-link" href="index.html">Início</a>
+        <a class="nav-link active" href="grade.html">Grade Curricular</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="grade-header">
+      <div class="container grade-header-row">
+        <div>
+          <h1>Grade Curricular</h1>
+          <p>Marque as etapas concluídas por módulo. As playlists de vídeo serão vinculadas em cada assunto.</p>
+        </div>
+
+        <div class="grade-status">
+          <div style="flex: 1;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.75rem;">
+              <span class="progress-label" id="grade-progress-count">0/30 etapas</span>
+              <strong style="font-family:var(--font-mono); color:var(--accent);" id="grade-progress-percent">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="grade-progress-fill"></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost" id="reset-progress-btn">Zerar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="toolbar">
+        <div class="filter-pills" id="phase-filters" role="group" aria-label="Filtrar por fase"></div>
+
+        <div class="toolbar-controls">
+          <input
+            type="search"
+            id="grade-search"
+            class="search-input"
+            placeholder="Buscar assunto..."
+            aria-label="Buscar assunto"
+          />
+
+          <div class="view-toggle" role="group" aria-label="Visualização">
+            <button type="button" class="view-btn active" data-view="table">Planilha</button>
+            <button type="button" class="view-btn" data-view="cards">Cards</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="grade-content"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Mangue Baja · Engenharia Elétrica e Embarcada</span>
+      <span>Progresso salvo no navegador</span>
+    </div>
+  </footer>
+
+  <script src="data/trilha.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/grade.js"></script>
+</body>
+</html>
